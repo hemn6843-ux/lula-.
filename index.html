@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hemn Ali | FINAL BOSS SYSTEM</title>
+
+<style>
+:root{
+  --bg1:#05070f;
+  --bg2:#0b1b2b;
+  --accent:#00f7ff;
+  --accent2:#ff00cc;
+  --glass:rgba(255,255,255,0.06);
+  --text:#ffffff;
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Segoe UI',sans-serif;
+}
+
+body{
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:radial-gradient(circle at top,var(--bg2),var(--bg1));
+  overflow:hidden;
+  color:var(--text);
+}
+
+canvas{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  z-index:0;
+}
+
+.container{
+  width:400px;
+  padding:28px;
+  border-radius:30px;
+  background:var(--glass);
+  backdrop-filter:blur(25px);
+  box-shadow:0 0 100px rgba(0,247,255,0.2);
+  text-align:center;
+  position:relative;
+  z-index:2;
+  border:1px solid rgba(255,255,255,0.1);
+  animation:float 4s ease-in-out infinite;
+}
+
+@keyframes float{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-10px)}
+}
+
+.profile-img{
+  width:140px;
+  height:140px;
+  border-radius:50%;
+  border:3px solid var(--accent);
+  box-shadow:0 0 60px var(--accent);
+}
+
+h1{
+  margin-top:10px;
+  font-size:28px;
+  background:linear-gradient(90deg,var(--accent),var(--accent2));
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+
+.bio{opacity:0.85;margin:10px 0 15px;}
+
+.stats{display:flex;gap:8px;margin-bottom:15px;}
+.stat{flex:1;padding:10px;background:rgba(255,255,255,0.05);border-radius:12px;}
+
+.btn{
+  display:block;
+  margin:10px 0;
+  padding:14px;
+  border-radius:30px;
+  text-decoration:none;
+  font-weight:bold;
+  transition:0.3s;
+  position:relative;
+  overflow:hidden;
+}
+
+.btn:hover{transform:scale(1.05);box-shadow:0 0 30px var(--accent);}
+
+.instagram{background:linear-gradient(45deg,#ff00cc,#ff6600);}
+.snapchat{background:#ffd600;color:black;}
+.tiktok{background:#000;border:1px solid #fff;}
+
+button{
+  margin-top:10px;
+  padding:12px 20px;
+  border:none;
+  border-radius:25px;
+  cursor:pointer;
+  background:linear-gradient(90deg,var(--accent),var(--accent2));
+  font-weight:bold;
+}
+
+/* ADMIN PANEL */
+.admin{
+  display:none;
+  margin-top:15px;
+  padding:15px;
+  border-radius:15px;
+  background:rgba(0,0,0,0.4);
+  text-align:left;
+}
+
+input{
+  width:100%;
+  padding:10px;
+  margin:5px 0;
+  border-radius:10px;
+  border:none;
+}
+
+</style>
+</head>
+
+<body>
+
+<canvas id="bg"></canvas>
+
+<div class="container">
+
+<img class="profile-img" src="https://i.ibb.co/9kGpcg4J/IMG-2624.jpg">
+
+<h1 id="name">HeMa Qzhlul</h1>
+<div class="bio">😂🐒ســـێر مــەکــە مــیمون</div>
+
+<div class="stats">
+  <div class="stat" id="posts">Posts: 125</div>
+  <div class="stat">Followers: 5K</div>
+  <div class="stat">Following: 20</div>
+</div>
+
+<a href="https://www.instagram.com/hema.qzhlul1?igsh=NnQ5eTBvOGQ1b3V3&utm_source=qr" class="btn instagram">📸 Instagram</a>
+<a href="https://snapchat.com/t/U6gQr7FH" class="btn snapchat">👻 Snapchat</a>
+<a href="https://tiktok.com/@hema.qzhlul13" class="btn tiktok">🎵 TikTok</a>
+
+<div>
+❤️ Likes: <span id="like">0</span> | 👀 Views: <span id="views">0</span>
+</div>
+
+<button onclick="like()">Like ❤️</button>
+<button onclick="toggleAdmin()">Admin Panel ⚙️</button>
+
+<div class="admin" id="admin">
+<h3>Admin Login</h3>
+<input id="user" placeholder="Username">
+<input id="pass" placeholder="Password" type="password">
+<button onclick="login()">Login</button>
+
+<div id="panel" style="display:none;margin-top:10px;">
+<h4>Update Stats</h4>
+<input id="newPosts" placeholder="Posts">
+<input id="newFollowers" placeholder="Followers">
+<button onclick="updateStats()">Update</button>
+</div>
+</div>
+
+</div>
+
+<script>
+// NAME typing
+const text="HeMa FINAL BOSS";
+let i=0;
+function type(){
+  if(i<text.length){
+    document.getElementById("name").innerHTML+=text.charAt(i);
+    i++;
+    setTimeout(type,100);
+  }
+}
+type();
+
+// fake backend (localStorage)
+let views=Number(localStorage.getItem("views")||0)+1;
+localStorage.setItem("views",views);
+document.getElementById("views").innerText=views;
+
+let like=Number(localStorage.getItem("like")||0);
+document.getElementById("like").innerText=like;
+
+function like(){
+  like++;
+  localStorage.setItem("like",like);
+  document.getElementById("like").innerText=like;
+}
+
+// admin system
+function toggleAdmin(){
+  let a=document.getElementById("admin");
+  a.style.display=a.style.display=="block"?"none":"block";
+}
+
+function login(){
+  let u=document.getElementById("user").value;
+  let p=document.getElementById("pass").value;
+  if(u=="admin" && p=="hemn@@987"){
+    document.getElementById("panel").style.display="block";
+    alert("Admin access granted 😈");
+  }else{
+    alert("wrong login");
+  }
+}
+
+function updateStats(){
+  let p=document.getElementById("newPosts").value;
+  let f=document.getElementById("newFollowers").value;
+  document.getElementById("posts").innerText="Posts: "+p;
+  alert("Updated 🔥");
+}
+
+// particles
+const c=document.getElementById("bg");
+const x=c.getContext("2d");
+c.width=window.innerWidth;
+c.height=window.innerHeight;
+let p=[];
+for(let i=0;i<60;i++){
+  p.push({x:Math.random()*c.width,y:Math.random()*c.height,r:Math.random()*2});
+}
+function a(){
+  x.clearRect(0,0,c.width,c.height);
+  x.fillStyle="rgba(0,247,255,0.5)";
+  p.forEach(o=>{
+    x.beginPath();x.arc(o.x,o.y,o.r,0,Math.PI*2);x.fill();
+    o.x+=0.5;o.y+=0.5;
+    if(o.x>c.width)o.x=0;
+    if(o.y>c.height)o.y=0;
+  });
+  requestAnimationFrame(a);
+}
+a();
+</script>
+
+</body>
+</html>
